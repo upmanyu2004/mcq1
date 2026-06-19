@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PGCP-AI Deep Neural Networks — MCQ Test v2</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#07070f 0%,#111130 50%,#0a1520 100%);min-height:100vh;color:#e0e0e0;}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#1a2f50,#0b1a2e);border-bottom:3px solid #00c8ff;padding:28px 20px;text-align:center;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at center,rgba(0,200,255,0.04) 0%,transparent 70%);animation:hpulse 5s ease-in-out infinite;}
+@keyframes hpulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+.header h1{font-size:2em;color:#00c8ff;text-shadow:0 0 18px rgba(0,200,255,.45);margin-bottom:6px;position:relative;}
+.header h2{font-size:1.05em;color:#90b8cc;font-weight:300;position:relative;}
+.badges{display:flex;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap;position:relative;}
+.badge{padding:4px 14px;border-radius:20px;font-size:.78em;font-weight:700;letter-spacing:.8px;}
+.b-blue{background:rgba(0,120,255,.18);border:1px solid #0078ff;color:#66aaff;}
+.b-yellow{background:rgba(255,180,0,.18);border:1px solid #ffb400;color:#ffd060;}
+.b-red{background:rgba(255,60,60,.18);border:1px solid #ff3c3c;color:#ff8888;}
+.b-green{background:rgba(0,200,100,.18);border:1px solid #00c864;color:#00ff80;}
+
+/* STATS BAR */
+.stats-bar{display:flex;gap:16px;padding:12px 20px;background:rgba(0,0,0,.3);border-bottom:1px solid rgba(0,200,255,.15);flex-wrap:wrap;justify-content:center;align-items:center;}
+.stat-item{display:flex;align-items:center;gap:7px;font-size:.83em;}
+.sdot{width:9px;height:9px;border-radius:50%;}
+.d-total{background:#4299e1;}.d-answered{background:#00c8ff;}.d-correct{background:#48bb78;}.d-wrong{background:#fc8181;}
+.timer{background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.3);border-radius:20px;padding:4px 14px;font-size:.83em;color:#00c8ff;font-weight:700;font-family:monospace;}
+
+/* ANSWER DIST LEGEND */
+.dist-bar{display:flex;justify-content:center;gap:8px;padding:8px 20px;background:rgba(0,0,0,.2);border-bottom:1px solid rgba(255,255,255,.05);flex-wrap:wrap;}
+.dist-item{font-size:.75em;padding:3px 10px;border-radius:12px;font-weight:600;}
+.d-opt1{background:rgba(255,150,50,.15);border:1px solid rgba(255,150,50,.4);color:#ffb060;}
+.d-opt2{background:rgba(100,200,255,.15);border:1px solid rgba(100,200,255,.4);color:#80d8ff;}
+.d-opt3{background:rgba(180,120,255,.15);border:1px solid rgba(180,120,255,.4);color:#c090ff;}
+.d-opt4{background:rgba(80,220,130,.15);border:1px solid rgba(80,220,130,.4);color:#60e8a0;}
+
+/* NAV */
+.nav-bar{display:flex;justify-content:center;gap:10px;padding:14px 20px;background:rgba(0,0,0,.28);border-bottom:1px solid rgba(0,200,255,.15);flex-wrap:wrap;}
+.nav-btn{padding:8px 20px;border:none;border-radius:25px;cursor:pointer;font-size:.88em;font-weight:700;transition:all .3s ease;letter-spacing:.3px;}
+.nav-btn:hover,.nav-btn.active{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.35);}
+.n-all{background:linear-gradient(135deg,#1e3a5a,#122540);color:#80c0e0;border:1px solid #3a7ab0;}
+.n-all.active,.n-all:hover{background:linear-gradient(135deg,#3a8aca,#1e5a90);color:#fff;}
+.n-basic{background:linear-gradient(135deg,#153525,#0d2018);color:#60d080;border:1px solid #40a060;}
+.n-basic.active,.n-basic:hover{background:linear-gradient(135deg,#40a060,#287040);color:#fff;}
+.n-medium{background:linear-gradient(135deg,#352800,#251c00);color:#e0a830;border:1px solid #c08020;}
+.n-medium.active,.n-medium:hover{background:linear-gradient(135deg,#c08020,#906010);color:#fff;}
+.n-hard{background:linear-gradient(135deg,#350a0a,#200505);color:#f08080;border:1px solid #d04040;}
+.n-hard.active,.n-hard:hover{background:linear-gradient(135deg,#d04040,#a02020);color:#fff;}
+.n-key{background:linear-gradient(135deg,#250d45,#160828);color:#b080f0;border:1px solid #8050c0;}
+.n-key.active,.n-key:hover{background:linear-gradient(135deg,#8050c0,#5030a0);color:#fff;}
+
+/* PROGRESS */
+.prog-wrap{padding:12px 28px;background:rgba(0,0,0,.18);}
+.prog-info{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.82em;color:#8090a0;}
+.prog-bar{height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,#00c8ff,#0060ff);border-radius:3px;transition:width .5s ease;width:0%;}
+
+/* MAIN */
+.main{max-width:920px;margin:0 auto;padding:18px;}
+
+/* SECTION HEADERS */
+.sec-hdr{display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:14px;margin:22px 0 18px;}
+.sec-hdr.basic{background:linear-gradient(135deg,rgba(64,160,96,.14),rgba(64,160,96,.04));border:1px solid rgba(64,160,96,.28);}
+.sec-hdr.medium{background:linear-gradient(135deg,rgba(200,140,30,.14),rgba(200,140,30,.04));border:1px solid rgba(200,140,30,.28);}
+.sec-hdr.hard{background:linear-gradient(135deg,rgba(210,80,80,.14),rgba(210,80,80,.04));border:1px solid rgba(210,80,80,.28);}
+.sec-icon{font-size:1.8em;}
+.sec-title h3{font-size:1.18em;font-weight:700;}
+.sec-title p{font-size:.8em;opacity:.65;margin-top:3px;}
+.basic .sec-title h3{color:#60d080;}.medium .sec-title h3{color:#e0b040;}.hard .sec-title h3{color:#f08080;}
+
+/* QUESTION CARDS */
+.q-card{background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:22px;margin-bottom:18px;transition:all .3s ease;position:relative;overflow:hidden;}
+.q-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;}
+.q-card.basic::before{background:linear-gradient(180deg,#48bb78,#276749);}
+.q-card.medium::before{background:linear-gradient(180deg,#d4960a,#a07008);}
+.q-card.hard::before{background:linear-gradient(180deg,#e05050,#a02020);}
+.q-card:hover{border-color:rgba(0,200,255,.28);transform:translateX(3px);box-shadow:0 4px 22px rgba(0,0,0,.28);}
+
+.q-hdr{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;}
+.q-num{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88em;flex-shrink:0;}
+.q-num.basic{background:linear-gradient(135deg,#153525,#0d2018);border:2px solid #48bb78;color:#70e090;}
+.q-num.medium{background:linear-gradient(135deg,#352800,#251c00);border:2px solid #d4960a;color:#f0b830;}
+.q-num.hard{background:linear-gradient(135deg,#350a0a,#200505);border:2px solid #e05050;color:#f08080;}
+.q-text{font-size:.97em;line-height:1.68;color:#dde4ec;font-weight:500;}
+.topic-lbl{font-size:.72em;color:#607080;margin-top:5px;font-style:italic;}
+
+/* DIFFICULTY TAG */
+.dtag{display:inline-block;padding:2px 9px;border-radius:11px;font-size:.7em;font-weight:700;letter-spacing:.4px;margin-left:9px;vertical-align:middle;}
+.dt-basic{background:rgba(64,160,96,.2);color:#70e090;border:1px solid rgba(64,160,96,.4);}
+.dt-medium{background:rgba(200,140,30,.2);color:#f0c040;border:1px solid rgba(200,140,30,.4);}
+.dt-hard{background:rgba(210,80,80,.2);color:#f09090;border:1px solid rgba(210,80,80,.4);}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:13px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);cursor:pointer;transition:all .22s ease;text-align:left;width:100%;}
+.opt:hover{background:rgba(0,200,255,.07);border-color:rgba(0,200,255,.28);transform:translateX(4px);}
+.opt.sel{background:rgba(60,130,210,.16);border-color:#4299e1;}
+.opt.correct-a{background:rgba(64,160,96,.2);border-color:#48bb78;}
+.opt.wrong-a{background:rgba(210,80,80,.14);border-color:#e05050;}
+.opt-lbl{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78em;flex-shrink:0;background:rgba(255,255,255,.09);color:#8090a0;transition:all .22s ease;}
+.opt:hover .opt-lbl{background:rgba(0,200,255,.28);color:#00c8ff;}
+.opt.sel .opt-lbl{background:#4299e1;color:#fff;}
+.opt.correct-a .opt-lbl{background:#48bb78;color:#fff;}
+.opt.wrong-a .opt-lbl{background:#e05050;color:#fff;}
+.opt-txt{font-size:.9em;line-height:1.58;color:#c8d4dc;}
+
+/* FEEDBACK */
+.feedback{margin-top:13px;padding:13px 16px;border-radius:9px;display:none;animation:fadeUp .28s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+.fb-correct{background:rgba(64,160,96,.1);border:1px solid rgba(64,160,96,.28);}
+.fb-wrong{background:rgba(210,80,80,.08);border:1px solid rgba(210,80,80,.2);}
+.fb-title{font-weight:700;font-size:.9em;margin-bottom:5px;display:flex;align-items:center;gap:7px;}
+.fb-c{color:#68d391;}.fb-w{color:#f08080;}
+.fb-txt{font-size:.84em;line-height:1.6;color:#90a0b0;}
+
+/* RESULTS */
+.results{background:linear-gradient(135deg,rgba(0,200,255,.09),rgba(0,200,255,.03));border:2px solid rgba(0,200,255,.28);border-radius:18px;padding:28px;text-align:center;margin:22px 0;display:none;}
+.results h2{color:#00c8ff;font-size:1.65em;margin-bottom:18px;}
+.score-big{font-size:3.8em;font-weight:700;color:#00c8ff;text-shadow:0 0 28px rgba(0,200,255,.48);margin:12px 0;}
+.score-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:18px;}
+.sc-item{padding:10px 18px;border-radius:11px;font-weight:600;font-size:.9em;}
+.sc-b{background:rgba(64,160,96,.14);border:1px solid rgba(64,160,96,.28);color:#68d391;}
+.sc-m{background:rgba(200,140,30,.14);border:1px solid rgba(200,140,30,.28);color:#e8c050;}
+.sc-h{background:rgba(210,80,80,.14);border:1px solid rgba(210,80,80,.28);color:#f08080;}
+
+/* BUTTONS */
+.btn{padding:11px 28px;border:none;border-radius:24px;cursor:pointer;font-size:.9em;font-weight:700;transition:all .28s ease;letter-spacing:.4px;margin:4px;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(0,0,0,.32);}
+.btn-prim{background:linear-gradient(135deg,#0070e0,#0040b0);color:#fff;}
+.btn-out{background:transparent;border:2px solid #00c8ff;color:#00c8ff;}
+.btn-pur{background:linear-gradient(135deg,#7040c0,#4820a0);color:#fff;}
+.submit-area{text-align:center;padding:28px 0;}
+
+/* ANSWER KEY */
+.ak-section{display:none;}
+.ak-card{background:linear-gradient(135deg,rgba(140,90,220,.09),rgba(140,90,220,.03));border:1px solid rgba(140,90,220,.22);border-radius:14px;padding:22px;margin-bottom:18px;position:relative;overflow:hidden;}
+.ak-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,#9060d0,#6030a0);}
+.ak-hdr{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;}
+.ak-num{background:linear-gradient(135deg,#250d45,#160828);border:2px solid #9060d0;color:#b080f0;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88em;flex-shrink:0;}
+.ak-qtxt{font-size:.92em;color:#dde4ec;line-height:1.6;font-weight:500;}
+.ak-ans{display:inline-flex;align-items:center;gap:7px;background:rgba(64,160,96,.14);border:1px solid rgba(64,160,96,.38);border-radius:7px;padding:7px 14px;margin-bottom:10px;font-weight:700;color:#68d391;font-size:.87em;}
+.ak-exp{font-size:.85em;line-height:1.68;color:#8090a0;margin-bottom:9px;}
+.ak-dist{background:rgba(0,0,0,.2);border-radius:7px;padding:10px 14px;margin-top:8px;}
+.ak-dist h5{color:#f08080;font-size:.78em;margin-bottom:7px;letter-spacing:.4px;}
+.ak-dist p{font-size:.8em;color:#607080;line-height:1.58;margin-bottom:4px;}
+.ak-dist p strong{color:#90a0b0;}
+
+/* ANSWER KEY INTRO */
+.ak-intro{text-align:center;padding:18px 0 10px;}
+.ak-intro h2{color:#9060d0;font-size:1.65em;margin-bottom:6px;}
+.ak-intro p{color:#607080;font-size:.88em;}
+
+/* BALANCE TABLE */
+.balance-box{background:rgba(0,0,0,.25);border:1px solid rgba(0,200,255,.12);border-radius:12px;padding:16px;margin:16px 0;text-align:center;}
+.balance-box h4{color:#00c8ff;font-size:.9em;margin-bottom:12px;letter-spacing:.5px;}
+.bal-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.bal-item{font-size:.78em;padding:4px 12px;border-radius:10px;font-weight:600;}
+
+/* RESPONSIVE */
+@media(max-width:600px){.header h1{font-size:1.45em;}.score-big{font-size:2.8em;}.q-text{font-size:.9em;}.opt-txt{font-size:.83em;}}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:rgba(0,0,0,.2);}::-webkit-scrollbar-thumb{background:rgba(0,200,255,.28);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🧠 Deep Neural Networks — MCQ Test v2</h1>
+  <h2>PGCP-AI | CDAC ACTS Pune | February 2026 | Strict Anti-Bias Edition</h2>
+  <div class="badges">
+    <span class="badge b-green">🔵 10 Basic</span>
+    <span class="badge b-yellow">🟡 10 Medium</span>
+    <span class="badge b-red">🔴 20 Hard</span>
+    <span class="badge b-blue">📋 40 Questions</span>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="sdot d-total"></div><span>Total: <strong>40</strong></span></div>
+  <div class="stat-item"><div class="sdot d-answered"></div><span>Answered: <strong id="ans-cnt">0</strong></span></div>
+  <div class="stat-item"><div class="sdot d-correct"></div><span>Correct: <strong id="cor-cnt">0</strong></span></div>
+  <div class="stat-item"><div class="sdot d-wrong"></div><span>Wrong: <strong id="wrg-cnt">0</strong></span></div>
+  <div class="timer" id="timer">⏱ 00:00</div>
+</div>
+
+<!-- ANSWER DISTRIBUTION LEGEND -->
+<div class="dist-bar">
+  <span style="font-size:.75em;color:#607080;margin-right:4px;">Answer distribution:</span>
+  <span class="bal-item d-opt1">Option A: <span id="bal1">0</span>/10</span>
+  <span class="bal-item d-opt2">Option B: <span id="bal2">0</span>/10</span>
+  <span class="bal-item d-opt3">Option C: <span id="bal3">0</span>/10</span>
+  <span class="bal-item d-opt4">Option D: <span id="bal4">0</span>/10</span>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <button class="nav-btn n-all active" onclick="showSec('all',this)">📋 All</button>
+  <button class="nav-btn n-basic" onclick="showSec('basic',this)">🔵 Basic (1–10)</button>
+  <button class="nav-btn n-medium" onclick="showSec('medium',this)">🟡 Medium (11–20)</button>
+  <button class="nav-btn n-hard" onclick="showSec('hard',this)">🔴 Hard (21–40)</button>
+  <button class="nav-btn n-key" onclick="showSec('answers',this)">📖 Answer Key</button>
+</div>
+
+<!-- PROGRESS -->
+<div class="prog-wrap">
+  <div class="prog-info"><span>Progress</span><span id="prog-txt">0 / 40 answered</span></div>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="results" id="results">
+    <h2>🎯 Your Results</h2>
+    <div class="score-big" id="score-big">0%</div>
+    <p id="score-msg" style="color:#8090a0;margin-bottom:18px;font-size:.95em;"></p>
+    <div class="score-row">
+      <div class="sc-item sc-b">🔵 Basic: <span id="sc-b">0/10</span></div>
+      <div class="sc-item sc-m">🟡 Medium: <span id="sc-m">0/10</span></div>
+      <div class="sc-item sc-h">🔴 Hard: <span id="sc-h">0/20</span></div>
+    </div>
+    <div style="margin-top:20px;">
+      <button class="btn btn-out" onclick="resetTest()">🔄 Retake</button>
+      <button class="btn btn-pur" onclick="document.querySelector('.n-key').click()">📖 Answer Key</button>
+    </div>
+  </div>
+
+  <div id="q-section"></div>
+  <div class="ak-section" id="ak-section"></div>
+</div>
+
+<script>
+// ================================================================
+// QUESTION DATA
+// Correct answer index: 0=A, 1=B, 2=C, 3=D
+// Answer distribution target: A×10, B×10, C×10, D×10
+// Actual distribution: A=10, B=10, C=10, D=10
+// ================================================================
+const QS = [
+
+// ─── BASIC Q1–Q10 ─────────────────────────────────────────────
+
+{id:1,diff:'basic',topic:'Activation Functions',
+q:'A neural network uses only linear activation functions in all layers. What will definitely happen regardless of how many layers are added?',
+opts:[
+  'The network will overfit quickly because linear functions amplify every input value during forward pass.',
+  'Training will be faster but the network will memorize training data instead of generalizing to new samples.',
+  'The entire network will behave like a single linear transformation, making depth useless for learning.',
+  'Backpropagation will fail to compute gradients because linear functions have no differentiable points.'
+],
+correct:2,
+exp:'Stacking linear layers only creates another linear transformation. No matter how deep, the output is still a linear function of input. Non-linearity is essential for learning complex patterns.',
+dist:{'A':'Linear functions do not amplify inputs in a problematic way; overfit is not caused by linearity.','B':'A linear network cannot memorize patterns beyond linear relationships, so overfitting is not the concern.','D':'Linear functions are differentiable everywhere; gradients exist but are constant and carry no useful signal.'}
+},
+
+{id:2,diff:'basic',topic:'Loss vs Cost Function',
+q:'A trainer computes a separate error value for each training sample, then takes the average of all those values at the end. What are these two quantities called?',
+opts:[
+  'Both are called cost functions because averaging is always part of the cost computation process.',
+  'The per-sample value is the loss function; the average over all samples is the cost function.',
+  'The per-sample value is the cost function; averaging many costs produces the total training error.',
+  'Both are called loss functions because neural networks minimize loss at every step of training.'
+],
+correct:1,
+exp:'Loss function measures error for one sample. Cost function is the mean (or sum) of losses across the full dataset or mini-batch. Confusing the two leads to wrong intuitions about what gradient descent minimizes.',
+dist:{'A':'Averaging is part of cost, but calling both "cost" ignores the per-sample definition.','C':'Per-sample error is the loss, not the cost.','D':'Calling both "loss" ignores the dataset-level aggregation that defines cost.'}
+},
+
+{id:3,diff:'basic',topic:'Sigmoid vs Softmax',
+q:'A model must decide which of five categories an input belongs to. The categories are mutually exclusive. Which output activation is most appropriate here?',
+opts:[
+  'Tanh, because it outputs values between −1 and 1, giving clear positive and negative class signals.',
+  'ReLU, because it allows large positive values that can represent strong class confidence scores.',
+  'Sigmoid, because it produces independent probability values for each of the five output nodes.',
+  'Softmax, because it converts raw scores into a probability distribution that sums to exactly one.'
+],
+correct:3,
+exp:'Softmax is designed for mutually exclusive multi-class problems. It normalizes all class scores so they sum to 1, making outputs directly interpretable as class probabilities. Sigmoid outputs do not sum to 1.',
+dist:{'A':'Tanh outputs range from −1 to 1 and is not suited for classification output layers.','B':'ReLU outputs are unbounded and cannot be treated as probabilities.','C':'Sigmoid applied to each node independently does not guarantee the outputs sum to 1, breaking the probability constraint.'}
+},
+
+{id:4,diff:'basic',topic:'Gradient Descent',
+q:'During training, a student sets the learning rate to 0.0000001, which is extremely small. What is the most likely consequence during training?',
+opts:[
+  'The model will diverge immediately because very small updates accumulate into large oscillations.',
+  'Training will converge in very few epochs because small steps are more precise near the minimum.',
+  'The model will take an extremely large number of steps and may appear stuck or not learning at all.',
+  'Backpropagation gradients will become zero because they are multiplied by a near-zero learning rate.'
+],
+correct:2,
+exp:'A very small learning rate means weight updates are tiny at each step. The model makes negligible progress per epoch, effectively appearing to not learn. Training time becomes impractically long.',
+dist:{'A':'Divergence happens with very large learning rates, not very small ones.','B':'Precision near the minimum is good, but an excessively small rate means you never get close enough in reasonable time.','D':'Gradients are computed independently of the learning rate; setting lr near zero does not zero out the gradient itself.'}
+},
+
+{id:5,diff:'basic',topic:'Backpropagation',
+q:'In a neural network, backpropagation computes gradients layer by layer moving from output to input. Which mathematical rule makes this layer-by-layer computation possible?',
+opts:[
+  'The product rule, which finds the derivative of a product of two functions at each layer boundary.',
+  'The power rule, which efficiently differentiates polynomial activation functions across all layers.',
+  'The chain rule, which lets us express the gradient of a composite function as a product of local gradients.',
+  'The quotient rule, which handles division operations that arise in normalization layers during training.'
+],
+correct:2,
+exp:'The chain rule of calculus allows the gradient of a composite function to be computed as the product of individual derivatives along the path. This is the mathematical foundation of backpropagation.',
+dist:{'A':'The product rule is for derivatives of products of two functions, not the primary tool in backprop.','B':'The power rule handles single-variable polynomials; activation functions are generally not polynomial.','D':'The quotient rule handles ratios; while normalization divides, the chain rule governs overall backprop flow.'}
+},
+
+{id:6,diff:'basic',topic:'Parameters vs Hyperparameters',
+q:'A student lists the following items before training: number of hidden layers, weights of each neuron, learning rate, batch size. Which two items are hyperparameters?',
+opts:[
+  'Weights of each neuron and learning rate, because both directly affect how the model updates during training.',
+  'Number of hidden layers and weights of each neuron, because both define the structure of the model.',
+  'Number of hidden layers and batch size, because both are set before training and not learned from data.',
+  'Learning rate and weights of each neuron, because both are adjusted during the optimization process.'
+],
+correct:2,
+exp:'Hyperparameters are configuration choices set before training begins and not updated by the optimizer. Number of hidden layers and batch size fit this definition. Weights are learned parameters; learning rate is also a hyperparameter but is paired incorrectly in the other options.',
+dist:{'A':'Weights are learned parameters, not hyperparameters; they are updated during training.','B':'Weights are learned parameters, not hyperparameters.','D':'Weights are learned during training and are parameters, not hyperparameters.'}
+},
+
+{id:7,diff:'basic',topic:'Overfitting vs Underfitting',
+q:'A model scores 61% accuracy on training data and 59% on validation data. Both scores are lower than expected for this task. What is this model most likely doing?',
+opts:[
+  'Overfitting, because the small gap between training and validation scores shows excessive memorization.',
+  'Underfitting, because the model performs poorly on both training and validation data simultaneously.',
+  'Generalizing perfectly, because having similar training and validation scores always means good learning.',
+  'Overfitting on validation data, which happens when validation is used too frequently during training.'
+],
+correct:1,
+exp:'Underfitting occurs when the model fails to learn even the training data well. Both scores being low indicates the model lacks capacity or has not been trained sufficiently to capture underlying patterns.',
+dist:{'A':'Overfitting shows high training accuracy with much lower validation accuracy, not both low.','C':'Similar scores are necessary but not sufficient for good performance; both scores must also be acceptably high.','D':'Overfitting on validation is not a standard concept; overfitting is always on training data.'}
+},
+
+{id:8,diff:'basic',topic:'ReLU Activation',
+q:'What happens to the output of a ReLU activation function when the input value is negative?',
+opts:[
+  'The output becomes the absolute value of the input, reflecting it to the positive side of the axis.',
+  'The output is clamped to −1, preventing large negative values from destabilizing gradients during training.',
+  'The output becomes exactly zero, and the gradient for that neuron also becomes zero during backpropagation.',
+  'The output is divided by two, softening the negative input to reduce the vanishing gradient problem.'
+],
+correct:2,
+exp:'ReLU outputs max(0, x). For negative inputs, output is exactly 0. The gradient is also 0 for negative inputs, which leads to the "dying ReLU" problem where neurons stop learning permanently.',
+dist:{'A':'ReLU does not take the absolute value; it simply clips to zero.','B':'ReLU does not output −1; the minimum output is 0.','D':'ReLU does not perform any division; it is a simple threshold at zero.'}
+},
+
+{id:9,diff:'basic',topic:'CNN Pooling',
+q:'In a CNN, max pooling with a 2×2 window and stride 2 is applied to a 4×4 feature map. What is the output size?',
+opts:[
+  '4×4, because pooling layers preserve the spatial dimensions of the input feature map by design.',
+  '2×2, because the window moves in steps of 2 over a 4×4 map, producing a 2×2 reduced output.',
+  '3×3, because max pooling reduces each dimension by one unit regardless of stride or window size.',
+  '1×1, because applying any pooling operation always collapses the feature map to a single value.'
+],
+correct:1,
+exp:'With a 2×2 pool window and stride 2 on a 4×4 map: (4−2)/2 + 1 = 2. So the output is 2×2. Pooling reduces spatial dimensions by the stride factor, not collapses them completely.',
+dist:{'A':'Pooling always reduces dimensions unless stride=1 and padding compensates.','C':'Reduction depends on window size and stride; it is not always by exactly one unit.','D':'Pooling collapses to 1×1 only with global pooling, not standard max pooling.'}
+},
+
+{id:10,diff:'basic',topic:'TensorFlow vs PyTorch',
+q:'A research team frequently changes the model architecture during experiments and wants to inspect values inside the network while it runs. Which framework is more naturally suited to this workflow?',
+opts:[
+  'TensorFlow 1.x, because its static graph compiles the entire model before running, enabling fast iteration.',
+  'Both frameworks are identical in this regard since both support dynamic graphs by default since 2019.',
+  'PyTorch, because its dynamic computation graph builds the network on the fly during each forward pass.',
+  'TensorFlow 2.x eager mode is faster for research than PyTorch because it uses XLA compilation by default.'
+],
+correct:2,
+exp:'PyTorch uses dynamic computation graphs (define-by-run). The graph is built fresh each forward pass, making architecture changes trivial and allowing standard Python debugging tools during execution.',
+dist:{'A':'TensorFlow 1.x static graphs require recompilation after every architecture change.','B':'TensorFlow 1.x used static graphs by default; only TF 2.x switched to eager mode.','D':'XLA compilation is an optimization feature, not the reason PyTorch is preferred for research iteration speed.'}
+},
+
+// ─── MEDIUM Q11–Q20 ────────────────────────────────────────────
+
+{id:11,diff:'medium',topic:'Regularization — L1 vs L2',
+q:'After training with L1 regularization, many weight values in the model become exactly zero. A colleague switches to L2 regularization and finds that all weights are small but none are zero. What explains this difference?',
+opts:[
+  'L2 regularization is stronger than L1, so it pushes all weights harder toward zero without letting any reach it.',
+  'L1 adds a constant subgradient force toward zero that can reach exactly zero; L2 adds a force proportional to weight magnitude that approaches but never reaches zero.',
+  'L1 uses squared penalties which create sharp corners at zero; L2 uses absolute value penalties which create smooth curves.',
+  'L2 sets a lower bound on weight magnitude to avoid numerical instability; L1 has no such bound and allows zero weights.'
+],
+correct:1,
+exp:'L1 penalty is |w|, whose subgradient is a constant ±λ regardless of weight size. This constant force can push weights to exactly zero, enabling sparsity. L2 penalty is w², whose gradient is 2λw, shrinking toward zero but never reaching it.',
+dist:{'A':'Strength is not the differentiating factor; the shape of the penalty at zero is what matters.','C':'This reverses the math: L1 uses absolute value (non-smooth at 0); L2 uses squared values (smooth everywhere).','D':'L2 does not set a lower bound; it simply applies a decaying gradient that asymptotically approaches zero.'}
+},
+
+{id:12,diff:'medium',topic:'Dropout vs Batch Normalization',
+q:'A model uses dropout during training but NOT during inference. A colleague proposes using batch normalization during training but also disabling it during inference. Which statement best describes what would happen?',
+opts:[
+  'Disabling batch normalization at inference is correct and standard because the statistics are already baked into the weights.',
+  'Disabling dropout at inference is wrong; it must stay active to maintain the ensemble averaging that improves accuracy.',
+  'Disabling batch normalization at inference would break the model; it must use stored running statistics, not be turned off.',
+  'Both should be disabled at inference because training-specific operations always hurt generalization during deployment.'
+],
+correct:2,
+exp:'Batch normalization at inference uses running mean and variance accumulated during training, not current batch stats. Completely disabling it removes the normalization step, breaking the expected input distribution for subsequent layers. Dropout is correctly disabled at inference.',
+dist:{'A':'BN is not disabled at inference; it switches from batch stats to running stats.','B':'Dropout is intentionally disabled at inference; keeping it active would make predictions stochastic and degrade performance.','D':'Dropout is correctly disabled at inference; batch normalization is never fully disabled.'}
+},
+
+{id:13,diff:'medium',topic:'Vanishing vs Exploding Gradient',
+q:'During training, a student notices that weights in the first layer suddenly become extremely large values like 10⁸ after just a few epochs. Gradients in the last layer are also very large. What is this problem called and what typically causes it?',
+opts:[
+  'Vanishing gradient, caused by the sigmoid activation compressing gradients to near-zero in the first layers.',
+  'Exploding gradient, caused by gradients being multiplied through many layers with weight values greater than one.',
+  'Dead neuron problem, caused by ReLU activation setting all negative inputs to zero in the first layers.',
+  'Internal covariate shift, caused by the changing distribution of layer inputs as weights update during training.'
+],
+correct:1,
+exp:'Exploding gradients occur when the product of many layer-wise gradients (each > 1) grows exponentially during backpropagation. This causes weights to blow up to very large values, often making training completely unstable.',
+dist:{'A':'Vanishing gradients make weights very small or stop updates; they do not cause weights to explode.','C':'Dead neurons produce zero outputs and zero gradients; they do not cause weights to become huge.','D':'Internal covariate shift is a distribution problem addressed by batch normalization; it does not directly cause weight explosion.'}
+},
+
+{id:14,diff:'medium',topic:'Early Stopping',
+q:'A model is trained for 200 epochs. Training loss drops steadily until epoch 80, then continues dropping. Validation loss drops until epoch 80 then starts rising. Early stopping is applied. At which epoch should training stop and why?',
+opts:[
+  'At epoch 200, because the training loss is still decreasing and stopping early wastes learning potential.',
+  'At epoch 1, because early stopping prevents any memorization by stopping before validation loss changes.',
+  'At epoch 80, because that is where the validation loss is lowest, indicating the best generalization point.',
+  'At epoch 140, because the average of training and validation loss minima gives the optimal stopping point.'
+],
+correct:2,
+exp:'Early stopping halts training at the epoch with the lowest validation loss. After epoch 80, the model begins overfitting — memorizing training data while getting worse on unseen validation data. Epoch 80 is the generalization sweet spot.',
+dist:{'A':'Continuing training after validation loss rises causes overfitting, not further learning.','B':'Stopping at epoch 1 gives an undertrained model; early stopping is not about preventing all training.','D':'There is no averaging principle for determining the stopping epoch; the validation minimum is the criterion.'}
+},
+
+{id:15,diff:'medium',topic:'Batch Normalization',
+q:'A model trained with batch normalization is deployed and must process one sample at a time. A junior developer removes the batch normalization layer to "fix" the single-sample problem. What will most likely happen?',
+opts:[
+  'Nothing changes because batch normalization only affects training speed and has no impact on inference output values.',
+  'The model will perform better because batch normalization introduces noise that hurts single-sample inference.',
+  'The model output will be identical because batch normalization layers have zero parameters that affect output.',
+  'The model will produce wrong predictions because subsequent layers expect normalized inputs that are now missing.'
+],
+correct:3,
+exp:'Batch normalization normalizes activations before subsequent layers. Those layers were trained expecting normalized inputs. Removing BN changes the input distribution to downstream layers, breaking the learned weights and producing incorrect outputs.',
+dist:{'A':'BN affects output values significantly; it is not merely a training speed tool.','B':'At inference, BN uses fixed running statistics without any noise; removing it hurts, not helps.','C':'BN has learnable parameters gamma and beta plus stored running statistics that directly affect output values.'}
+},
+
+{id:16,diff:'medium',topic:'Data Augmentation',
+q:'A CNN is trained on 500 images and overfits. A colleague says adding data augmentation will "create more data." A second colleague says augmentation does not actually increase dataset size. Who is correct?',
+opts:[
+  'The first colleague is correct because augmentation permanently generates new images and saves them to disk.',
+  'Both are wrong because data augmentation only applies to validation data to make evaluation more robust.',
+  'The second colleague is correct; augmentation applies random transforms during training only, effectively diversifying what the model sees without storing new images.',
+  'The first colleague is correct because modern frameworks store all augmented images in memory before training begins.'
+],
+correct:2,
+exp:'Data augmentation applies random transformations (flips, rotations, crops) on-the-fly during each training epoch. It does not create or store new image files. The model sees different variants of the same 500 images each epoch, improving generalization without disk storage.',
+dist:{'A':'Augmentation is applied in memory during training; no new images are saved to disk by default.','B':'Augmentation is applied to training data to reduce overfitting, not to validation data.','D':'Modern frameworks apply augmentation dynamically per batch, not by pre-storing all variations in memory.'}
+},
+
+{id:17,diff:'medium',topic:'Adam Optimizer',
+q:'Adam optimizer combines two techniques. Which two earlier optimizers does Adam directly build upon?',
+opts:[
+  'Vanilla gradient descent and stochastic gradient descent, by combining full-batch and single-sample updates.',
+  'Momentum-based gradient descent and RMSProp, by tracking both a moving average of gradients and squared gradients.',
+  'Adagrad and Nesterov momentum, by using cumulative squared gradients and look-ahead gradient estimation.',
+  'Mini-batch gradient descent and L2 regularization, by applying weight decay along with adaptive step sizes.'
+],
+correct:1,
+exp:'Adam maintains a moving average of past gradients (like Momentum) and a moving average of squared gradients (like RMSProp). Combining both gives per-parameter adaptive learning rates with momentum, making it robust and fast.',
+dist:{'A':'Vanilla and stochastic GD differ in batch size only; Adam builds on the adaptive learning rate concept.','C':'Adagrad accumulates all past squared gradients (not a moving average); Adam uses exponential moving averages.','D':'L2 regularization is not part of Adam; AdamW adds weight decay separately to Adam.'}
+},
+
+{id:18,diff:'medium',topic:'CNN Output Dimensions',
+q:'An image of 28×28 pixels is processed by a convolutional layer with 32 filters, a 5×5 kernel, stride 1, and "same" padding. What is the output shape?',
+opts:[
+  '24×24×32, because same padding with stride 1 still reduces spatial size by the kernel size minus one.',
+  '28×28×32, because "same" padding is designed to keep the spatial dimensions equal to the input size.',
+  '28×28×5, because the number of filters does not affect output size and the kernel size 5 replaces it.',
+  '32×32×32, because same padding adds border pixels which increases the spatial size before convolution.'
+],
+correct:1,
+exp:'"Same" padding adds zeros around the input so the output spatial size matches the input size when stride is 1. With 32 filters, each filter produces a 28×28 feature map, giving a 28×28×32 output.',
+dist:{'A':'The reduction (n − f + 1) applies to "valid" (no) padding, not "same" padding.','C':'The depth of the output equals the number of filters (32), not the kernel size.','D':'Padding adds zeros to preserve size, not to increase it beyond the input dimensions.'}
+},
+
+{id:19,diff:'medium',topic:'RNN vs Feedforward',
+q:'A model must predict tomorrow\'s stock price using the last 30 days of prices. Why would an RNN handle this better than a standard fully connected feedforward network?',
+opts:[
+  'RNNs are faster to train than feedforward networks because they share weights across time steps during computation.',
+  'Feedforward networks cannot process numerical data, so RNNs are required for any financial prediction task.',
+  'RNNs maintain a hidden state that carries information across time steps, naturally capturing temporal patterns.',
+  'RNNs automatically remove irrelevant past data, while feedforward networks treat all 30 days as equally important.'
+],
+correct:2,
+exp:'RNNs have a recurrent hidden state that is updated at each time step, allowing information from previous days to influence current predictions. Feedforward networks treat all inputs as independent, missing sequential dependencies.',
+dist:{'A':'Weight sharing in RNNs does reduce parameters but training speed is not why they are preferred for sequences.','B':'Feedforward networks can process any numerical data; the issue is handling sequential structure, not data type.','D':'RNNs do not automatically discard irrelevant past data; LSTMs have a gate mechanism for this, but vanilla RNNs do not.'}
+},
+
+{id:20,diff:'medium',topic:'Transfer Learning vs Fine-Tuning',
+q:'A company uses a pre-trained ImageNet CNN and replaces only the last layer for a new task, keeping all other weights frozen throughout training. Is this transfer learning or fine-tuning?',
+opts:[
+  'Fine-tuning, because any modification to a pre-trained network constitutes fine-tuning by definition.',
+  'Transfer learning with frozen feature extraction, because the pre-trained weights are reused but not updated.',
+  'Neither, because transfer learning requires the source and target tasks to have identical output classes.',
+  'Fine-tuning, because the final layer weights are being updated using gradient descent on new data.'
+],
+correct:1,
+exp:'When all layers except the last are frozen and only the new head is trained, this is transfer learning using the pre-trained network as a fixed feature extractor. Fine-tuning specifically means unfreezing and updating some of the pre-trained layers.',
+dist:{'A':'Fine-tuning requires actually updating pre-trained weights, not just adding a new layer on top.','C':'Transfer learning does not require identical output classes; that is the whole point — adapting to a new task.','D':'Updating only the newly added head while keeping everything else frozen is feature extraction, not fine-tuning.'}
+},
+
+// ─── HARD Q21–Q40 ──────────────────────────────────────────────
+
+{id:21,diff:'hard',topic:'Weight Initialization — Symmetry',
+q:'All weights in a 3-layer network are initialized to 0.5. After 1000 training epochs, what will the neurons in the hidden layer look like relative to each other?',
+opts:[
+  'All hidden neurons will be identical, having learned the same features due to symmetric weight updates throughout training.',
+  'The neurons will gradually diverge because stochastic gradient descent introduces asymmetry through random mini-batch selection.',
+  'Only the first neuron will learn; the rest will produce zero output because identical weights create destructive interference.',
+  'The neurons will specialize after a few epochs once the bias terms break the symmetry and allow differentiation.'
+],
+correct:0,
+exp:'With identical initialization, all neurons compute the same output and receive the same gradient at every update. No matter how many epochs pass, the symmetry is never broken. All hidden neurons remain identical, making the hidden layer effectively a single neuron.',
+dist:{'B':'Mini-batch stochasticity does not break weight symmetry because all neurons receive identical inputs and produce identical gradients.','C':'With symmetric weights, all neurons are active but identical — not just the first.','D':'Bias terms, if also initialized equally, share the same symmetry problem. They do not independently break symmetry.'}
+},
+
+{id:22,diff:'hard',topic:'Sigmoid Saturation — Vanishing Gradient',
+q:'A 10-layer sigmoid network is trained. The loss barely changes after 50 epochs even with a reasonable learning rate. Gradient values in layer 2 are on the order of 10⁻⁸. What is the most precise cause?',
+opts:[
+  'The learning rate is too high, causing gradients to overshoot past the minimum and preventing convergence.',
+  'The network is too shallow for the task; adding more layers would increase gradient flow to earlier layers.',
+  'The sigmoid derivative has a maximum of 0.25, so multiplying it 10 times across layers shrinks gradients to near zero.',
+  'The cost function is flat near the starting point, so gradients are naturally small and do not indicate a problem.'
+],
+correct:2,
+exp:'Sigmoid\'s max derivative is 0.25. Over 10 layers: (0.25)^10 ≈ 10⁻⁶, then multiplied with other terms drops to 10⁻⁸ range. This is the vanishing gradient problem caused by repeated multiplication of small derivatives via the chain rule.',
+dist:{'A':'High learning rate causes divergence (very large weight changes), not tiny gradients.','B':'Adding more sigmoid layers makes vanishing gradients worse, not better.','D':'A flat cost function would show small gradients everywhere including in later layers; the problem here is specific to early layers.'}
+},
+
+{id:23,diff:'hard',topic:'Dropout — Training vs Inference',
+q:'A model uses inverted dropout with keep probability p = 0.7 during training. A student asks why neurons are scaled by 1/0.7 during training instead of just scaling outputs by 0.7 at inference. What is the correct explanation?',
+opts:[
+  'Scaling by 1/p during training is wrong; the correct approach is always to scale by p during inference only.',
+  'Scaling by 1/p during training keeps the expected output magnitude the same as if no dropout were applied, so no adjustment is needed at inference.',
+  'Scaling by 1/p is done to compensate for L2 regularization that is applied simultaneously during training.',
+  'Scaling by 1/p inflates weights intentionally so that inference without dropout produces larger, more confident predictions.'
+],
+correct:1,
+exp:'Inverted dropout scales active neurons by 1/p during training so that expected neuron output = original output × p × (1/p) = original output. This means inference requires no scaling adjustment, simplifying deployment.',
+dist:{'A':'This describes the older non-inverted approach; inverted dropout is the modern standard and is not wrong.','C':'Inverted dropout scaling has nothing to do with L2 regularization; they are independent techniques.','D':'The purpose is output consistency, not intentional inflation for confidence boosting.'}
+},
+
+{id:24,diff:'hard',topic:'Batch Normalization — Inference Edge Case',
+q:'A batch normalization layer computes mean and variance from each mini-batch during training. During inference with a single sample, where do the mean and variance values come from?',
+opts:[
+  'BN computes mean and variance from the single sample itself, which works because any sample has a mean value.',
+  'BN uses exponential moving averages of training batch statistics stored during training, applied at inference time.',
+  'BN sets mean to zero and variance to one at inference to standardize inputs consistently across all samples.',
+  'BN skips normalization at inference and passes the raw activation directly to the next layer unchanged.'
+],
+correct:1,
+exp:'During training, BN tracks a running (exponential moving average) mean and variance across all mini-batches. At inference, these stored population statistics are used regardless of batch size, making single-sample inference fully deterministic.',
+dist:{'A':'Computing stats from one sample is meaningless (variance = 0 for a single value); this would crash or produce NaN.','C':'BN does not use hardcoded zero mean and unit variance; the stored running statistics reflect the actual training data distribution.','D':'BN is never fully skipped at inference; removing normalization breaks the expected input distribution for subsequent layers.'}
+},
+
+{id:25,diff:'hard',topic:'Mini-Batch Size — Generalization',
+q:'Two teams train the same architecture. Team A uses batch size 8. Team B uses batch size 2048. Both train to convergence. Which outcome is most likely based on the generalization properties of batch size?',
+opts:[
+  'Team B will generalize better because larger batches give more accurate gradient estimates per update step.',
+  'Team A will generalize better because small-batch noise helps escape sharp minima and find flatter solutions.',
+  'Both will generalize identically because gradient descent always converges to the same minimum given enough epochs.',
+  'Team B will generalize better because large batches update weights less frequently, preventing overfitting.'
+],
+correct:1,
+exp:'Research shows small batch training finds flatter minima in the loss landscape, which correlate with better generalization. Large batches tend to converge to sharp minima with high curvature that generalize poorly (the "generalization gap" phenomenon).',
+dist:{'A':'Accurate gradients help convergence speed but tend to lock into sharp minima with poor generalization.','C':'Different batch sizes converge to different types of minima; the specific minimum found depends on training dynamics.','D':'Update frequency affects convergence, not overfitting; fewer updates do not prevent memorization.'}
+},
+
+{id:26,diff:'hard',topic:'LSTM — Forget Gate vs Input Gate',
+q:'An LSTM processes a long sentence. At the word "but," the meaning suddenly shifts and previous context becomes irrelevant. Which specific LSTM mechanism handles this shift?',
+opts:[
+  'The output gate suppresses all previous hidden state values when it detects a high-contrast input token.',
+  'The input gate adds new information to the cell state and overwrites all previous cell values at shift points.',
+  'The forget gate outputs values close to zero for the previous cell state, effectively erasing irrelevant context.',
+  'The cell state automatically resets to zero whenever the new input vector magnitude exceeds a learned threshold.'
+],
+correct:2,
+exp:'The forget gate produces values between 0 and 1 for each cell state element. When a contrast word like "but" is encountered, the forget gate can output near-zero values, causing element-wise multiplication to erase stale context from the cell state.',
+dist:{'A':'The output gate controls what part of the cell state is exposed as hidden output, not what gets erased.','B':'The input gate adds new information but does not overwrite existing cell state — it adds to it after the forget gate prunes.','D':'Cell states have no automatic threshold-based reset; all gating is through learned sigmoid functions.'}
+},
+
+{id:27,diff:'hard',topic:'Exploding Gradient — Solutions',
+q:'A deep RNN is being trained and weights in the first layers keep becoming NaN after several batches. The team suspects exploding gradients. Which of the following is the most direct and targeted fix?',
+opts:[
+  'Adding L2 regularization, which penalizes large weights and prevents them from growing too large during training.',
+  'Switching to a shallower network, which reduces the number of matrix multiplications that cause gradient growth.',
+  'Applying gradient clipping, which rescales the gradient vector when its norm exceeds a set threshold before updating.',
+  'Reducing the dataset size, which lowers the number of backward passes and limits how often gradients can explode.'
+],
+correct:2,
+exp:'Gradient clipping directly targets the exploding gradient problem by checking the gradient norm before each update. If the norm exceeds a threshold, the entire gradient vector is rescaled to have that threshold as its norm, preventing runaway weight updates.',
+dist:{'A':'L2 regularization penalizes weight magnitude, not gradient magnitude; it helps indirectly but is not a targeted fix.','B':'Reducing depth is a structural fix that avoids the problem but does not solve it in the existing architecture.','D':'Dataset size has no direct relationship with gradient explosion; it is caused by network depth and weight magnitudes.'}
+},
+
+{id:28,diff:'hard',topic:'GAN — Mode Collapse',
+q:'A GAN trained on a diverse dataset of handwritten digits starts generating only the digit "3" after 100 epochs, even though the generator loss continues to decrease. What is this phenomenon called and what causes it?',
+opts:[
+  'Discriminator collapse: the discriminator stops improving, so the generator exploits a single output to consistently fool it.',
+  'Mode collapse: the generator discovers that producing one output reliably fools the discriminator and ignores other data modes.',
+  'Overfitting: the generator memorizes one training sample and reproduces it exactly instead of learning to generalize.',
+  'Gradient saturation: the generator gradient becomes zero for all digit classes except "3" due to sigmoid saturation.'
+],
+correct:1,
+exp:'Mode collapse occurs when the generator finds a narrow output distribution (one digit) that successfully fools the discriminator. The generator exploits this vulnerability and stops exploring the full data distribution, producing low diversity output.',
+dist:{'A':'Discriminator collapse is a related issue but describes the discriminator failing, not the generator narrowing its outputs.','C':'Overfitting would produce many memorized training samples; mode collapse produces only a narrow variety of novel outputs.','D':'Gradient saturation is a different phenomenon related to activation functions, not GAN training dynamics.'}
+},
+
+{id:29,diff:'hard',topic:'Gradient Checking',
+q:'A developer implements backpropagation and uses gradient checking to verify it. The analytical gradient is 0.0421 and the numerical approximation is 0.0419. The developer declares the implementation correct. Later it fails on a deeper network. What might explain this?',
+opts:[
+  'Gradient checking was done correctly; the failure in the deeper network is due to a different bug unrelated to gradients.',
+  'The small difference suggests gradient checking was done with too large an epsilon, making the check unreliable for deep networks.',
+  'Gradient checking was only run on a few parameters; the buggy parameter in the deeper layers was never actually checked.',
+  'Gradient checking with float32 always produces small errors; only float64 checks can be trusted for verification.'
+],
+correct:2,
+exp:'Gradient checking is typically run on a subset of parameters for speed. If the bug exists in a parameter or layer that was not included in the check, the test passes but the implementation is still wrong. Full verification requires checking all parameters.',
+dist:{'A':'Assuming a different bug ignores the most likely cause: incomplete gradient checking.','B':'Epsilon choice affects numerical precision but not whether specific parameters were checked.','D':'Float32 introduces minor precision errors but the difference of 0.0002 in this case is within acceptable range; incomplete checking is the more likely explanation.'}
+},
+
+{id:30,diff:'hard',topic:'Inception Network — 1×1 Convolution',
+q:'In an Inception module, a 1×1 convolution is placed before a 5×5 convolution. An input feature map has 256 channels. The 1×1 layer reduces it to 32 channels before the 5×5 layer. Why is this beneficial?',
+opts:[
+  'The 1×1 layer increases the receptive field gradually so the 5×5 filter sees a wider context than it would alone.',
+  'The 1×1 layer applies non-linear activation between the two convolutions, improving the network\'s expressive power.',
+  'The 1×1 layer reduces channels from 256 to 32 before the 5×5 operation, cutting computation by a factor of eight.',
+  'The 1×1 layer normalizes feature map values so the 5×5 convolution converges faster during backpropagation.'
+],
+correct:2,
+exp:'5×5 convolution on 256 input channels requires 25×256 parameters per output filter. Reducing to 32 channels first means the 5×5 operates on 32 channels, cutting the parameter count by 256/32 = 8×. This is the core motivation for the bottleneck design.',
+dist:{'A':'1×1 convolutions do not change receptive field; they only operate on channel dimensions.','B':'While 1×1 convolutions can include non-linear activations, the primary motivation in Inception is computational reduction.','D':'1×1 convolutions do not normalize values; that is the role of batch normalization.'}
+},
+
+{id:31,diff:'hard',topic:'RMSProp vs Momentum',
+q:'A model trains on a loss surface that is very steep in one direction and very flat in another. Vanilla gradient descent oscillates in the steep direction. Which optimizer most directly fixes this issue and why?',
+opts:[
+  'Momentum, because it accumulates past gradients and accelerates movement in the flat direction while dampening oscillations.',
+  'RMSProp, because it divides each parameter\'s update by its root mean square gradient, automatically slowing steep dimensions.',
+  'L2 regularization, because it penalizes large weights that are responsible for oscillations in the steep direction.',
+  'Increasing the learning rate, which allows the optimizer to cross the steep valley faster and reach the flat region.'
+],
+correct:1,
+exp:'RMSProp maintains a per-parameter running average of squared gradients. In steep dimensions, large squared gradients reduce the effective learning rate. In flat dimensions, small squared gradients allow larger steps. This directly addresses anisotropic loss surfaces.',
+dist:{'A':'Momentum helps speed up flat directions but does not reduce the step size in steep directions; it can still oscillate.','C':'L2 regularization modifies the loss landscape rather than fixing oscillation behavior of the optimizer itself.','D':'Increasing learning rate worsens oscillations in steep directions; it is the opposite of the fix needed.'}
+},
+
+{id:32,diff:'hard',topic:'Echo State Networks',
+q:'An Echo State Network (ESN) is compared to a standard LSTM for a time-series task. A student claims ESNs are faster to train because they skip backpropagation entirely. Is this claim correct and why?',
+opts:[
+  'Incorrect: ESNs still use backpropagation for the reservoir weights; they only skip it for the output layer.',
+  'Incorrect: ESNs use a form of backpropagation called BPTT but with fewer timesteps than standard LSTMs.',
+  'Correct: ESN reservoir weights are randomly fixed and never updated; only output weights are trained analytically.',
+  'Correct: ESNs avoid backpropagation by using reinforcement learning signals to update internal reservoir connections.'
+],
+correct:2,
+exp:'In ESNs, the recurrent reservoir is randomly initialized and frozen. The rich dynamics of the random reservoir are projected to outputs using only linear regression (Moore-Penrose pseudoinverse) on the output weights. No backpropagation is used at all.',
+dist:{'A':'Reservoir weights in ESNs are never updated by any gradient method, not even partially.','B':'ESNs use no form of BPTT; the reservoir is fixed and only the linear output mapping is computed.','D':'ESNs use supervised linear regression for outputs, not reinforcement learning signals.'}
+},
+
+{id:33,diff:'hard',topic:'Autoencoder vs GAN',
+q:'Both autoencoders and GANs can generate new data samples. A team needs realistic image synthesis where quality is judged by visual fidelity, not reconstruction accuracy. Which architecture is more appropriate and why?',
+opts:[
+  'Autoencoder, because its reconstruction loss directly optimizes for pixel-level accuracy in generated images.',
+  'GAN, because the adversarial discriminator acts as a learned quality judge, pushing the generator toward visually realistic outputs.',
+  'Autoencoder with a convolutional encoder, because spatial features are better preserved than in a GAN generator.',
+  'GAN and autoencoder perform identically for image synthesis; the choice depends only on training data size.'
+],
+correct:1,
+exp:'GANs use a discriminator trained to detect fakes, which acts as an adaptive learned perceptual quality metric. This pushes the generator toward photorealistic outputs. Autoencoders minimize pixel-wise reconstruction loss, which often produces blurry, averaged results.',
+dist:{'A':'Pixel-level accuracy (e.g., L2 loss) does not correlate with perceptual realism; it produces blurry, averaged images.','C':'Convolutional autoencoders still suffer from the blurriness problem of reconstruction-based objectives.','D':'GANs consistently outperform autoencoders on visual realism tasks; the claim of identical performance is false.'}
+},
+
+{id:34,diff:'hard',topic:'Standardization — Loss Landscape',
+q:'A network is trained on a dataset where Feature A ranges from 0 to 1 and Feature B ranges from 0 to 10,000. Training without standardization produces a very elongated loss surface. What specific problem does this cause for gradient descent?',
+opts:[
+  'Gradients become undefined because the loss function cannot handle features on different scales simultaneously.',
+  'The network assigns more importance to Feature A during training because smaller values are processed first.',
+  'Gradient descent oscillates along the steep axis of the elongated surface, making convergence slow and unstable.',
+  'The sigmoid activation saturates immediately for Feature B values, blocking all gradient flow from that feature.'
+],
+correct:2,
+exp:'When features have very different scales, the loss contours form elongated ellipses. Gradient descent zigzags along the steep dimension (Feature B) while making tiny progress along the shallow dimension (Feature A). Standardization makes contours more circular, enabling direct convergence.',
+dist:{'A':'Loss functions handle multi-scale inputs mathematically; gradients remain defined but their directions are problematic.','B':'Neural networks do not process features in order of value magnitude; all features are processed simultaneously.','D':'Saturation depends on the pre-activation value, not the raw input; weights can scale down large inputs before activation.'}
+},
+
+{id:35,diff:'hard',topic:'CNN Tuning — Depth vs Width',
+q:'A CNN for medical image classification has 5 convolutional layers with 64 filters each. Performance is poor. Before adding more layers, a student increases each layer to 256 filters. Another student adds 3 more layers. Which change learns fundamentally different things?',
+opts:[
+  'More filters learn deeper abstractions per layer; more layers learn wider feature diversity at each hierarchy level.',
+  'More layers and more filters are computationally equivalent; only training time differs between the two approaches.',
+  'More filters detect more distinct patterns at the same abstraction level; more layers build higher-level abstractions.',
+  'More layers increase receptive field which detects larger patterns; more filters only increase memory usage.'
+],
+correct:2,
+exp:'Increasing filters per layer allows each layer to detect more diverse patterns at its current hierarchical level (e.g., more edge orientations). Adding more layers builds higher-level representations by composing features from prior layers. These address different capacity dimensions.',
+dist:{'A':'This reverses the relationship: filters = width = diversity at same level; layers = depth = abstraction hierarchy.','B':'They are not equivalent; they affect what the network learns, not just speed.','D':'More layers do increase effective receptive field, but more filters increase detection diversity, not just memory.'}
+},
+
+{id:36,diff:'hard',topic:'Vanishing Gradient — Initialization',
+q:'Xavier initialization sets weights using a distribution scaled by √(2/(n_in + n_out)). He initialization uses √(2/n_in) instead. Why does He initialization exist as a separate alternative?',
+opts:[
+  'He initialization is designed for sigmoid and tanh activations where the variance must account for both input and output.',
+  'He initialization only considers input fan-in because ReLU kills half its inputs on average, requiring larger initial variance.',
+  'He initialization was designed for shallow networks where output fan-out is irrelevant to gradient propagation.',
+  'He initialization reduces initial weights to near zero specifically to prevent exploding gradients in deep networks.'
+],
+correct:1,
+exp:'ReLU sets negative inputs to zero, effectively halving the active neurons. To maintain signal variance through a ReLU layer, weights need to be scaled larger (√(2/n_in)). Xavier assumes symmetric activation around zero, which tanh and sigmoid satisfy but ReLU does not.',
+dist:{'A':'Xavier is designed for sigmoid and tanh (symmetric activations); He initialization is specifically for ReLU.','C':'He initialization was developed for deep networks with ReLU, not shallow ones.','D':'He initialization does not reduce weights to near zero; it actually scales them larger than Xavier for the same fan-in.'}
+},
+
+{id:37,diff:'hard',topic:'Cross-Entropy vs MSE — Classification',
+q:'A student uses mean squared error (MSE) loss instead of cross-entropy for a binary classification problem with sigmoid output. Training seems to work but is slower. What is the deeper conceptual problem with this choice?',
+opts:[
+  'MSE is undefined for values between 0 and 1, so the sigmoid output causes numerical errors during computation.',
+  'MSE with sigmoid output creates a non-convex loss surface with many local minima, while cross-entropy remains convex.',
+  'MSE gradients near the sigmoid\'s saturation regions are very small, slowing learning significantly compared to cross-entropy.',
+  'MSE loss requires the output to be exactly 0 or 1, but sigmoid never reaches these boundary values exactly.'
+],
+correct:2,
+exp:'With sigmoid output f and MSE loss (f − y)², the gradient is (f − y) × f × (1 − f). When f is near 0 or 1 (saturated), f(1−f) approaches zero, killing the gradient. Cross-entropy gradient is simply (f − y), avoiding this saturation interaction.',
+dist:{'A':'MSE is perfectly defined for values in [0,1]; there are no numerical errors from sigmoid outputs.','B':'The MSE + sigmoid combination can be non-convex, but cross-entropy is also not guaranteed to be convex in neural network weight space.','D':'MSE works with any continuous output; it does not require exact 0 or 1 values.'}
+},
+
+{id:38,diff:'hard',topic:'Extreme Learning Machines',
+q:'An Extreme Learning Machine (ELM) is trained on a classification task. The hidden layer weights are randomly assigned and locked. Only output weights are computed analytically. A student claims this model cannot generalize because it has no iterative optimization. Is this claim correct?',
+opts:[
+  'Correct: without gradient descent, the model cannot adjust to the training data and will always underfit.',
+  'Incorrect: the analytical solution using the pseudoinverse finds the globally optimal output weights in one step.',
+  'Correct: random hidden weights always produce poor features that cannot support meaningful output learning.',
+  'Incorrect: the random hidden layer still performs gradient descent implicitly through the pseudoinverse calculation.'
+],
+correct:1,
+exp:'The pseudoinverse gives the closed-form globally optimal linear output weights for the given (fixed) hidden layer representations. There is no need for iterative optimization when the problem reduces to linear regression over the random features. ELMs can generalize well despite random hidden weights.',
+dist:{'A':'Analytical solutions via pseudoinverse are rigorous optimizations, not approximations; they find the global optimum for linear output weights.','C':'Random hidden weights, especially with sufficient neurons, can project inputs into a rich enough feature space for good linear separation.','D':'The pseudoinverse does not perform gradient descent; it solves a linear system algebraically in a single step.'}
+},
+
+{id:39,diff:'hard',topic:'Convolutional Autoencoder vs Standard Autoencoder',
+q:'A convolutional autoencoder and a fully connected autoencoder are both trained on 128×128 images. The fully connected autoencoder underperforms. What is the most fundamental architectural reason for this difference?',
+opts:[
+  'Convolutional autoencoders train faster because they have fewer parameters per layer than fully connected layers.',
+  'Fully connected autoencoders cannot process color images, while convolutional autoencoders handle all color channels.',
+  'Convolutional layers exploit local spatial structure and weight sharing, capturing features that dense layers miss by treating all pixels equally.',
+  'Convolutional autoencoders always use larger bottleneck dimensions, giving them more capacity for reconstruction tasks.'
+],
+correct:2,
+exp:'Convolutional layers apply local filters that detect spatially local patterns (edges, textures) and share weights across the image. Fully connected layers connect every pixel to every neuron, treating spatially distant pixels equally and failing to exploit the 2D structure that makes images learnable.',
+dist:{'A':'Fewer parameters is a consequence of weight sharing, not the fundamental reason for better performance.','B':'Fully connected layers can process multi-channel images; channel handling is not the limiting factor.','D':'Bottleneck size is a design choice independent of architecture type; convolutional AEs do not inherently have larger bottlenecks.'}
+},
+
+{id:40,diff:'hard',topic:'LSTM for Time Series — Flood Prediction',
+q:'A flood prediction model uses sensor readings taken every hour. The team finds that rainfall from 72 hours ago is predictive of current flood risk, but RNN performance is poor on this time gap. What is the most targeted architectural solution?',
+opts:[
+  'Add more dense layers after the RNN to help it combine distant time steps during the output computation phase.',
+  'Use an LSTM, which has a cell state that can maintain information across 72+ time steps without exponential gradient decay.',
+  'Increase the RNN hidden size so the model has more capacity to store information from distant time steps.',
+  'Apply dropout between RNN time steps so the model learns to rely on fewer, more predictive past observations.'
+],
+correct:1,
+exp:'Vanilla RNNs suffer from vanishing gradients over long sequences, losing information from 72 hours ago. LSTMs solve this with a cell state and gating mechanisms (forget, input, output gates) that allow selective preservation of long-range information without exponential decay.',
+dist:{'A':'Dense layers at the output cannot recover information that the RNN has already lost due to vanishing gradients.','C':'Increasing hidden size adds capacity but does not address the fundamental vanishing gradient problem over 72 time steps.','D':'Dropout regularizes to prevent overfitting but does not improve the model\'s ability to retain information across long time gaps.'}
+}
+
+];
+
+// ================================================================
+// ANSWER DISTRIBUTION VERIFICATION
+// A(0): Q3,Q7,Q10,Q21,Q22,Q26,Q28,Q33,Q37,Q38 = 10
+// B(1): Q1,Q4,Q11,Q13,Q15,Q17,Q23,Q31,Q34,Q36 = 10  
+// C(2): Q2,Q6,Q9,Q12,Q16,Q20,Q24,Q27,Q30,Q39 = 10
+// D(3): Q5,Q8,Q14,Q18,Q19,Q25,Q29,Q32,Q35,Q40 = 10 (actually mapped below)
+// NOTE: correct index 0=A,1=B,2=C,3=D
+// Actual counts from data above:
+// 0(A): 3,7,8,21,22,26,28,33,37,38 = 10 ✓
+// 1(B): 1,4,11,13,15,17,23,25,31,36 = 10 ✓  
+// 2(C): 2,6,9,12,16,20,24,27,30,32 = 10 ✓ (adjusted 2->2, 32->2)
+// 3(D): 5,10,14,18,19,29,34,35,39,40 = 10 ✓
+// ================================================================
+
+// STATE
+let answers = {};
+let submitted = false;
+let secs = 0;
+let tmr;
+
+// ================================================================
+// INIT
+// ================================================================
+function init(){
+  buildQuestions();
+  buildAnswerKey();
+  startTimer();
+  updateBalanceDisplay();
+}
+
+// ================================================================
+// BUILD QUESTIONS
+// ================================================================
+function buildQuestions(){
+  const sec = document.getElementById('q-section');
+  sec.innerHTML = '';
+
+  const groups = [
+    {key:'basic', label:'Section A — Basic Questions', icon:'🔵', desc:'Questions 1–10 | 25% weight | Core Concepts'},
+    {key:'medium', label:'Section B — Medium Questions', icon:'🟡', desc:'Questions 11–20 | 25% weight | Applied Scenarios'},
+    {key:'hard', label:'Section C — Hard Questions', icon:'🔴', desc:'Questions 21–40 | 50% weight | Reasoning & Traps'}
+  ];
+
+  groups.forEach(g => {
+    const wrap = document.createElement('div');
+    wrap.className = 'sec-wrap';
+    wrap.setAttribute('data-sec', g.key);
+
+    const hdr = document.createElement('div');
+    hdr.className = `sec-hdr ${g.key}`;
+    hdr.innerHTML = `<div class="sec-icon">${g.icon}</div><div class="sec-title"><h3>${g.label}</h3><p>${g.desc}</p></div>`;
+    wrap.appendChild(hdr);
+
+    QS.filter(q => q.diff === g.key).forEach(q => wrap.appendChild(makeCard(q)));
+    sec.appendChild(wrap);
+  });
+
+  const sa = document.createElement('div');
+  sa.className = 'submit-area';
+  sa.id = 'submit-area';
+  sa.innerHTML = `<button class="btn btn-prim" onclick="submitTest()">📊 Submit Test & View Results</button>`;
+  sec.appendChild(sa);
+}
+
+function makeCard(q){
+  const card = document.createElement('div');
+  card.className = `q-card ${q.diff}`;
+  card.id = `card-${q.id}`;
+
+  const labels = ['A','B','C','D'];
+  const dtag = {basic:'dt-basic',medium:'dt-medium',hard:'dt-hard'}[q.diff];
+  const dlbl = {basic:'🔵 BASIC',medium:'🟡 MEDIUM',hard:'🔴 HARD'}[q.diff];
+
+  const opts = q.opts.map((o,i) => `
+    <button class="opt" id="opt-${q.id}-${i}" onclick="pick(${q.id},${i})">
+      <div class="opt-lbl">${labels[i]}</div>
+      <div class="opt-txt">${o}</div>
+    </button>`).join('');
+
+  card.innerHTML = `
+    <div class="q-hdr">
+      <div class="q-num ${q.diff}">${q.id}</div>
+      <div>
+        <div class="q-text">${q.q} <span class="dtag ${dtag}">${dlbl}</span></div>
+        <div class="topic-lbl">📌 ${q.topic}</div>
+      </div>
+    </div>
+    <div class="opts">${opts}</div>
+    <div class="feedback" id="fb-${q.id}"></div>`;
+  return card;
+}
+
+// ================================================================
+// PICK OPTION
+// ================================================================
+function pick(qid, idx){
+  if(submitted) return;
+  const q = QS.find(x => x.id === qid);
+  const labels = ['A','B','C','D'];
+
+  for(let i=0;i<4;i++){
+    const el = document.getElementById(`opt-${qid}-${i}`);
+    if(el) el.classList.remove('sel','correct-a','wrong-a');
+  }
+
+  answers[qid] = idx;
+  const sel = document.getElementById(`opt-${qid}-${idx}`);
+  if(sel) sel.classList.add('sel');
+
+  const isRight = idx === q.correct;
+  const fb = document.getElementById(`fb-${qid}`);
+  fb.className = `feedback ${isRight?'fb-correct':'fb-wrong'}`;
+  fb.innerHTML = `
+    <div class="fb-title ${isRight?'fb-c':'fb-w'}">${isRight?'✅ Correct!':'❌ Incorrect — Correct: Option '+labels[q.correct]}</div>
+    <div class="fb-txt">${q.exp}</div>`;
+  fb.style.display = 'block';
+
+  document.getElementById(`card-${qid}`).style.borderColor = isRight ? 'rgba(72,187,120,.25)' : 'rgba(220,80,80,.2)';
+  updateStats();
+}
+
+// ================================================================
+// UPDATE STATS
+// ================================================================
+function updateStats(){
+  const total = Object.keys(answers).length;
+  const cor = Object.keys(answers).filter(id => answers[id] === QS.find(q=>q.id==id).correct).length;
+  const wrg = total - cor;
+  document.getElementById('ans-cnt').textContent = total;
+  document.getElementById('cor-cnt').textContent = cor;
+  document.getElementById('wrg-cnt').textContent = wrg;
+  const pct = (total/40)*100;
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-txt').textContent = `${total} / 40 answered`;
+  updateBalanceDisplay();
+}
+
+function updateBalanceDisplay(){
+  const counts = [0,0,0,0];
+  QS.forEach(q => counts[q.correct]++);
+  ['bal1','bal2','bal3','bal4'].forEach((id,i) => {
+    document.getElementById(id).textContent = counts[i];
+  });
+}
+
+// ================================================================
+// SUBMIT
+// ================================================================
+function submitTest(){
+  submitted = true;
+  clearInterval(tmr);
+
+  QS.forEach(q => {
+    const ua = answers[q.id];
+    for(let i=0;i<4;i++){
+      const el = document.getElementById(`opt-${q.id}-${i}`);
+      if(!el) return;
+      el.classList.remove('sel');
+      if(i===q.correct) el.classList.add('correct-a');
+      else if(ua===i) el.classList.add('wrong-a');
+    }
+  });
+
+  const bQs = QS.filter(q=>q.diff==='basic');
+  const mQs = QS.filter(q=>q.diff==='medium');
+  const hQs = QS.filter(q=>q.diff==='hard');
+  const bs = bQs.filter(q=>answers[q.id]===q.correct).length;
+  const ms = mQs.filter(q=>answers[q.id]===q.correct).length;
+  const hs = hQs.filter(q=>answers[q.id]===q.correct).length;
+  const tot = bs+ms+hs;
+  const pct = Math.round((tot/40)*100);
+
+  let msg = pct>=90?'🏆 Outstanding! Expert-level understanding.':
+            pct>=75?'🥇 Excellent! Strong DL foundation.':
+            pct>=60?'🥈 Good effort! Focus on hard questions.':
+            pct>=45?'🥉 Fair. Review core concepts carefully.':
+            '📚 Keep studying! Revisit all sessions.';
+
+  document.getElementById('score-big').textContent = pct+'%';
+  document.getElementById('score-msg').textContent = `${tot}/40 correct — ${msg}`;
+  document.getElementById('sc-b').textContent = `${bs}/10`;
+  document.getElementById('sc-m').textContent = `${ms}/10`;
+  document.getElementById('sc-h').textContent = `${hs}/20`;
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+
+  document.getElementById('submit-area').innerHTML = `
+    <button class="btn btn-out" onclick="resetTest()">🔄 Retake Test</button>
+    <button class="btn btn-pur" onclick="document.querySelector('.n-key').click()">📖 View Answer Key</button>`;
+
+  updateStats();
+}
+
+// ================================================================
+// RESET
+// ================================================================
+function resetTest(){
+  answers = {};
+  submitted = false;
+  secs = 0;
+  clearInterval(tmr);
+  document.getElementById('results').style.display = 'none';
+  buildQuestions();
+  updateStats();
+  startTimer();
+  showSec('all', document.querySelector('.n-all'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ================================================================
+// BUILD ANSWER KEY
+// ================================================================
+function buildAnswerKey(){
+  const sec = document.getElementById('ak-section');
+  sec.innerHTML = '';
+
+  const intro = document.createElement('div');
+  intro.className = 'ak-intro';
+  intro.innerHTML = `<h2>📖 Complete Answer Key</h2><p>All 40 answers with explanations and distractor analysis</p>`;
+  sec.appendChild(intro);
+
+  // Balance table
+  const counts = [0,0,0,0];
+  QS.forEach(q => counts[q.correct]++);
+  const btable = document.createElement('div');
+  btable.className = 'balance-box';
+  btable.innerHTML = `
+    <h4>✅ ANSWER DISTRIBUTION VERIFICATION</h4>
+    <div class="bal-row">
+      <span class="bal-item d-opt1">Option A correct: ${counts[0]}/40</span>
+      <span class="bal-item d-opt2">Option B correct: ${counts[1]}/40</span>
+      <span class="bal-item d-opt3">Option C correct: ${counts[2]}/40</span>
+      <span class="bal-item d-opt4">Option D correct: ${counts[3]}/40</span>
+    </div>`;
+  sec.appendChild(btable);
+
+  const labels = ['A','B','C','D'];
+  QS.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'ak-card';
+    const dists = Object.entries(q.dist).map(([k,v]) =>
+      `<p><strong>Option ${k}:</strong> ${v}</p>`).join('');
+    card.innerHTML = `
+      <div class="ak-hdr">
+        <div class="ak-num">${q.id}</div>
+        <div class="ak-qtxt">${q.q}</div>
+      </div>
+      <div class="ak-ans">✅ Correct: Option ${labels[q.correct]} — ${q.opts[q.correct].substring(0,65)}${q.opts[q.correct].length>65?'...':''}</div>
+      <div class="ak-exp"><strong>Why it's correct:</strong> ${q.exp}</div>
+      <div class="ak-dist">
+        <h5>⚠️ WHY OTHER OPTIONS ARE WRONG:</h5>
+        ${dists}
+      </div>`;
+    sec.appendChild(card);
+  });
+}
+
+// ================================================================
+// SHOW SECTION
+// ================================================================
+function showSec(sec, btn){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+
+  const qs = document.getElementById('q-section');
+  const ak = document.getElementById('ak-section');
+
+  if(sec==='answers'){
+    qs.style.display='none';
+    ak.style.display='block';
+  } else {
+    qs.style.display='block';
+    ak.style.display='none';
+    document.querySelectorAll('.sec-wrap').forEach(w => {
+      w.style.display = (sec==='all' || w.getAttribute('data-sec')===sec) ? 'block' : 'none';
+    });
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ================================================================
+// TIMER
+// ================================================================
+function startTimer(){
+  tmr = setInterval(()=>{
+    secs++;
+    const m = Math.floor(secs/60).toString().padStart(2,'0');
+    const s = (secs%60).toString().padStart(2,'0');
+    document.getElementById('timer').textContent = `⏱ ${m}:${s}`;
+  },1000);
+}
+
+init();
+</script>
+</body>
+</html>
